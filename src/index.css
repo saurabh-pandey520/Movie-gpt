@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html, body {
+  overflow-y: auto;
+}
+.shimmer {
+  background: linear-gradient(
+    to right,
+    #2a2a2a 8%,
+    #3a3a3a 18%,
+    #2a2a2a 33%
+  );
+  background-size: 1200px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+

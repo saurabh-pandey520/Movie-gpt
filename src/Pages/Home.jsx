@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import Header from "../Components/Header";
-import SearchBar from "../Components/Searchbar";
 import MovieRow from "../Components/Movierow";
 import Herosection from "../Components/Herosection";
 import { searchMovies } from "../utils/ombd";
 import { DEFAULT_CATEGORIES } from "../utils/Defaultcategory";
 import useDebounce from "../Hooks/Usedebounce";
-import MovieModal from "../Components/Moviemodal";
+import MovieModal from "../Components/MovieModal";
 import ShimmerHero from "../Components/ShimmerHero";
 import ShimmerRow from "../Components/Shimmerrow";
 

@@ -6,11 +6,10 @@ import ReactDOM from "react-dom/client";
 import './App.css'
 import Home from './Pages/Home'
 import Body from './Body';
+function App() {
+  return <Body />;
+}
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <Body />
-  </React.StrictMode>
-);
+export default App;
 
-export default App
+

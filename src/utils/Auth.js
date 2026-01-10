@@ -1,4 +1,8 @@
 export const signup = (email, password) => {
+  if (!email || !password) {
+    throw new Error("Email and password required");
+  }
+
   const users = JSON.parse(localStorage.getItem("users")) || [];
 
   const exists = users.find((u) => u.email === email);
@@ -13,6 +17,7 @@ export const signup = (email, password) => {
     "currentUser",
     JSON.stringify({ email })
   );
+  localStorage.setItem("isLoggedIn", "true"); // ✅ IMPORTANT
 };
 
 export const login = (email, password) => {
@@ -30,10 +35,16 @@ export const login = (email, password) => {
     "currentUser",
     JSON.stringify({ email })
   );
+  localStorage.setItem("isLoggedIn", "true"); // ✅ IMPORTANT
 };
 
 export const logout = () => {
   localStorage.removeItem("currentUser");
+  localStorage.removeItem("isLoggedIn");
+};
+
+export const isAuthenticated = () => {
+  return localStorage.getItem("isLoggedIn") === "true";
 };
 
 export const getCurrentUser = () => {
